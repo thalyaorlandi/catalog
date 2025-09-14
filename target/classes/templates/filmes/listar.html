@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Filmes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Catálogo de Filmes</h1>
+
+    <form method="get" th:action="@{/filmes/web}">
+        <input type="text" name="q" placeholder="Buscar por título ou diretor" th:value="${query}">
+        <button type="submit">Buscar</button>
+        <a class="button" th:href="@{/filmes/web/form}">Novo Filme</a>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Capa</th>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Diretor</th>
+            <th>Ano</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="filme : ${filmes}">
+            <td>
+                <img th:if="${filme.capaUrl != null}" th:src="${filme.capaUrl}" alt="Capa"/>
+            </td>
+            <td th:text="${filme.id}"></td>
+            <td th:text="${filme.titulo}"></td>
+            <td th:text="${filme.diretor}"></td>
+            <td th:text="${filme.ano}"></td>
+            <td>
+                <a class="button" th:href="@{/filmes/web/form(id=${filme.id})}">Editar</a>
+                <a class="button" th:href="@{/filmes/web/excluir(id=${filme.id})}">Excluir</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Erro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 40px;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid #f5c6cb;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #721c24;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #721c24;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background-color: #501217;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Ops! Algo deu errado.</h1>
+    <p th:text="${erro}">Mensagem de erro aqui...</p>
+    <a href="/filmes/web">Voltar ao catálogo</a>
+</div>
+</body>
+</html>

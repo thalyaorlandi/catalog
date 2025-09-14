@@ -1,0 +1,7 @@
+com\example\catalog\service\FilmeService.class
+com\example\catalog\CatalogApplication.class
+com\example\catalog\exception\WebExceptionHandler.class
+com\example\catalog\repository\FilmeRepository.class
+com\example\catalog\model\Filme.class
+com\example\catalog\controller\FilmeWebController.class
+com\example\catalog\controller\FilmeController.class

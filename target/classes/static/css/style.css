@@ -1,0 +1,150 @@
+/* style.css — atualizado */
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --bg: #f5f5f5;
+    --card: #fff;
+    --text: #333;
+    --error: #c0392b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    background-color: var(--card);
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+    border-radius: 8px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--text);
+    margin-top: 0;
+}
+
+/* Form layout */
+form {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.form-group {
+    flex: 1 1 300px; /* flex-grow, flex-shrink, base width */
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="url"],
+input[type="email"],
+textarea,
+select {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    background: #fff;
+}
+
+/* textarea specifics */
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Buttons */
+.actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+button, a.button {
+    background-color: var(--primary);
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+button:hover, a.button:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 1px solid #e6e6e6;
+    padding: 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+table th {
+    background-color: var(--primary);
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background-color: #fbfbfb;
+}
+
+img.thumb {
+    max-width: 100px;
+    border-radius: 4px;
+}
+
+/* Error messages (validation) */
+.error-message {
+    color: var(--error);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-group {
+        flex: 1 1 auto;
+    }
+}
